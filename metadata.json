@@ -1,0 +1,6 @@
+{
+  "name": "AutoMail Pro — Email Registration & Routing Dashboard",
+  "description": "Mobile-responsive email batch registration, proxy management, activity logging, and Gemini Decision 1 triage dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
