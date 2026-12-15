@@ -9,16 +9,10 @@ export interface ExamblogUser {
 
 export const MOCK_ADMIN_SHEET: readonly ExamblogUser[] = [
   {
-    username: 'teacher1',
-    password: '1234',
-    fullName: 'อาจารย์สมชาย ใจดี (Teacher)',
+    username: 'userponapi',
+    password: 'ponapipongpang',
+    fullName: 'userponapi',
     role: 'Teacher',
-  },
-  {
-    username: 'student1',
-    password: '1234',
-    fullName: 'นางสาวกัญญา เรียนดี (Student)',
-    role: 'Student',
   },
 ];
 

@@ -13,7 +13,7 @@ import EmailTable from './EmailTable';
 import AiTriagePanel from './AiTriagePanel';
 import SettingsPanel from './SettingsPanel';
 import ExamblogModal, { type ModalState } from './ExamblogModal';
-import { mockLoginData, type ExamblogUser } from '@/lib/examblog-auth';
+import { authenticateUser, mockLoginData, type ExamblogUser } from '@/lib/examblog-auth';
 import {
   type EmailRecord,
   type EmailStatus,
@@ -128,8 +128,14 @@ export default function DashboardApp() {
         const rawSession = localStorage.getItem(SESSION_KEY);
         if (rawSession) {
           const parsedUser = JSON.parse(rawSession) as ExamblogUser;
-          if (parsedUser && (parsedUser.role === 'Teacher' || parsedUser.role === 'Student')) {
-            setActiveUser(parsedUser);
+          const validUser =
+            parsedUser && typeof parsedUser.username === 'string' && typeof parsedUser.password === 'string'
+              ? authenticateUser(parsedUser.username, parsedUser.password)
+              : null;
+          if (validUser) {
+            setActiveUser(validUser);
+          } else {
+            localStorage.removeItem(SESSION_KEY);
           }
         }
 

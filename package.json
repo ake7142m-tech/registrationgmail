@@ -1,13 +1,17 @@
 {
   "name": "ai-studio-applet",
   "version": "0.1.0",
+  "description": "AutoMail Pro — Email Registration & Routing Desktop/Web Dashboard",
   "private": true,
+  "main": "electron/main.cjs",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "clean": "next clean"
+    "clean": "next clean",
+    "electron:prepare": "node scripts/prepare-electron-dist.mjs",
+    "electron:build:win": "npm run build && npm run electron:prepare && npx electron-builder --config electron-builder.yml --win"
   },
   "dependencies": {
     "@google/genai": "^3.8.0",

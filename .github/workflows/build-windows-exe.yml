@@ -1,0 +1,61 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build AutoMail Pro (.exe)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install project dependencies
+        run: npm install
+
+      - name: Install Electron packager tools
+        run: npm install --no-save electron@35.1.5 electron-builder@26.0.12
+
+      - name: Run unit tests
+        run: npx --yes tsx --test lib/examblog-auth.test.ts lib/email-engine.test.ts
+
+      - name: Build Next.js standalone app
+        run: npm run build
+
+      - name: Prepare standalone bundle for Electron
+        run: npm run electron:prepare
+
+      - name: Build Windows .exe (Portable + Setup)
+        run: npx electron-builder --config electron-builder.yml --win
+
+      - name: Upload Windows .exe artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: AutoMail-Pro-Windows-EXE
+          path: |
+            dist-exe/*.exe
+          if-no-files-found: error
+
+      - name: Publish GitHub Release on version tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist-exe/*.exe

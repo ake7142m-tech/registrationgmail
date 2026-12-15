@@ -1,0 +1,48 @@
+appId: com.automailpro.desktop
+productName: AutoMail Pro
+electronVersion: "35.1.5"
+asar: true
+npmRebuild: false
+
+directories:
+  output: dist-exe
+
+files:
+  - electron/**/*
+  - package.json
+  - "!node_modules/**"
+  - "!electron-dist/**"
+  - "!dist-exe/**"
+  - "!.next/**"
+  - "!.git/**"
+  - "!app/**"
+  - "!components/**"
+  - "!hooks/**"
+  - "!lib/**"
+  - "!public/**"
+  - "!scripts/**"
+
+extraResources:
+  - from: electron-dist/standalone
+    to: standalone
+    filter:
+      - "**/*"
+
+win:
+  target:
+    - target: portable
+      arch:
+        - x64
+    - target: nsis
+      arch:
+        - x64
+
+portable:
+  artifactName: "${productName}-${version}-Portable-x64.exe"
+
+nsis:
+  artifactName: "${productName}-${version}-Setup-x64.exe"
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
