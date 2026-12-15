@@ -25,13 +25,17 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: "npm"
 
       - name: Install project dependencies
-        run: npm install
+        run: |
+          Remove-Item -Force -ErrorAction SilentlyContinue package-lock.json
+          npm install --include=optional
 
       - name: Install Electron packager tools
-        run: npm install --no-save electron@35.1.5 electron-builder@26.0.12
+        run: npm install --no-save --include=optional electron@35.1.5 electron-builder@26.0.12
+
+      - name: Verify native CSS binary on Windows
+        run: node -e "require('lightningcss')"
 
       - name: Run unit tests
         run: npx --yes tsx --test lib/examblog-auth.test.ts lib/email-engine.test.ts
